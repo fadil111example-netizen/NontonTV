@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/group_q1">
+        <item
+            android:id="@+id/quality_back"
+            android:icon="@drawable/ic_clear"
+            android:title="@string/quality_limit" />
+    </group>
+    <group
+        android:id="@+id/group_q2"
+        android:checkableBehavior="single">
+        <item
+            android:id="@+id/quality_auto"
+            android:title="@string/quality_auto" />
+        <item
+            android:id="@+id/quality_1080"
+            android:title="1080p" />
+        <item
+            android:id="@+id/quality_720"
+            android:title="720p" />
+        <item
+            android:id="@+id/quality_480"
+            android:title="480p" />
+        <item
+            android:id="@+id/quality_360"
+            android:title="360p" />
+    </group>
+</menu>

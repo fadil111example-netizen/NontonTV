@@ -1,0 +1,191 @@
+<resources>
+    <string name="app_name" translatable="false">Nonton TV</string>
+
+    <!-- json link -->
+    <string name="website" translatable="false">https://github.com/hariimurti/NontonTV</string>
+    <string name="telegram_group" translatable="false">https://t.me/paijemdev</string>
+    <string name="iptv_playlist" translatable="false">https://iptv-org.github.io/iptv/countries/%s.m3u</string>
+    <string name="json_release" translatable="false">https://github.com/hariimurti/NontonTV/raw/master/json/release.json</string>
+    <string name="apk_release" translatable="false">https://github.com/hariimurti/NontonTV/releases/download/%s/net.harimurti.tv_%s_b%d.apk</string>
+    <string name="gh_contributors" translatable="false">https://api.github.com/repos/hariimurti/NontonTV/contributors</string>
+    <string name="main_contributors" translatable="false">harimurti, madbulls</string>
+
+    <!-- some text -->
+    <string name="text_presents">.: PaijemDev Presents :.</string>
+    <string name="app_tagline_one">Free - OpenSource - No Ads,</string>
+    <string name="app_tagline_two">Light - Simple - Minimalist</string>
+    <string name="thanks_to">Thanks To :</string>
+    <string name="thanks_for_support">iptv-org for playlist and people who support this project 😘</string>
+    <string name="btn_retry">Retry</string>
+    <string name="btn_retry_count">Retry (%d)</string>
+    <string name="btn_close">Close</string>
+    <string name="no_network">No internet connection!</string>
+    <string name="press_back_twice_exit_app">Press again to exit the app!</string>
+    <string name="press_back_twice_exit_player">Press again to exit the player!</string>
+    <string name="track_selection_title">Select tracks</string>
+    <string name="error_unsupported">Media includes %s tracks, but none are playable by this device</string>
+    <string name="playback_speed">Playback Speed</string>
+    <string name="speed_0_25">0.25</string>
+    <string name="speed_0_5">0.5</string>
+    <string name="speed_0_75">0.75</string>
+    <string name="speed_normal">Normal</string>
+    <string name="speed_1_25">1.25</string>
+    <string name="speed_1_5">1.5</string>
+    <string name="speed_1_75">1.75</string>
+    <string name="speed_2">2</string>
+    <string name="screen_size">Screen Size</string>
+    <string name="mode_fit">Fit (default)</string>
+    <string name="mode_fixed_width">Fixed Width</string>
+    <string name="mode_fixed_height">Fixed Height</string>
+    <string name="mode_fill">Fill</string>
+    <string name="mode_zoom">Zoom</string>
+    <string name="must_allow_permissions">You must allow all permission requests for this app to work properly!</string>
+    <string name="search_channel">Search Channel</string>
+    <string name="name_channel">Name Channel</string>
+    <string name="top_category">No more categories above this</string>
+    <string name="bottom_category">No more categories below</string>
+    <string name="playlist_cant_be_parsed">Playlist doesn\'t exist, can\'t be parsed?</string>
+    <string name="btn_next_channel">Next Channel</string>
+    <string name="player_error_message" formatted="false">...</string>
+    <string name="device_not_support_drm">Your device does not support DRM %s!</string>
+    <string name="favorite_channel">Favorite Channel</string>
+    <string name="removed_from_favorite">%s has been removed from Favorite</string>
+    <string name="added_into_favorite">%s has been added into Favorite</string>
+    <string name="already_in_favorite">%s is already in Favorite</string>
+    <string name="status_checking_permission">status: checking permission…</string>
+    <string name="status_checking_new_update">status: checking updates…</string>
+    <string name="status_preparing_playlist">status: preparing playlist…</string>
+    <string name="alert_first_time" translatable="false">For those who bought this app, please ask the seller to refund your money. This app is FREE!!!\n
+        \n-- -- -- --\nBagi anda yang membeli aplikasi ini, mintalah penjual untuk mengembalikan uang anda. Aplikasi ini GRATIS!!!</string>
+
+    <!-- alert playlist -->
+    <string name="playlist_updated">Playlist has been updated!</string>
+    <string name="alert_title_playlist_error" translatable="false">Playlist Error</string>
+    <string name="dialog_retry">Try again</string>
+    <string name="dialog_cached">Use cache</string>
+    <string name="player_playback_error">Playback Error</string>
+    <string name="player_no_playlist">We have problem with the playlist</string>
+    <string name="player_no_channel">No channels to play</string>
+    <string name="player_playdata_error">Can\'t process play data</string>
+
+    <!-- alert update -->
+    <string name="alert_new_update">Update</string>
+    <string name="dialog_download">Download APK</string>
+    <string name="dialog_ignore">Ignore</string>
+    <string name="message_update" formatted="false">...</string>
+    <string name="message_update_changelog" translatable="false">\n• %s</string>
+    <string name="message_update_no_changelog">\n• others</string>
+
+    <!-- settings -->
+    <string name="settings">Preferences</string>
+    <string name="startup">Startup</string>
+    <string name="launch_at_boot">Run App on Boot</string>
+    <string name="play_last_watched">Play Last Watched</string>
+    <string name="playlist">Playlist</string>
+    <string name="sort_favorite">Sort Favorite</string>
+    <string name="sort_category">Sort Category</string>
+    <string name="sort_channel">Sort Channel</string>
+    <string name="player">Player</string>
+    <string name="optimize_prebuffer">Optimize Prebuffer</string>
+    <string name="reverse_player_navigation">Reverse DPAD Navigation</string>
+    <string name="tab_about">About</string>
+    <string name="tab_sources">Playlist</string>
+    <string name="tab_app">Application</string>
+    <string name="input_url">Link URL</string>
+    <string name="show_hidden" translatable="false">Hidden</string>
+    <string name="title_select_file_json">Select File Json</string>
+    <string name="default_playlist" translatable="false">IPTV-ORG ( %s )</string>
+    <string name="null_playlist">No playlists that can be displayed. Check your settings!</string>
+    <string name="checking_url">checking url…</string>
+    <string name="link_error">Link Error!</string>
+    <string name="link_copied_to_clipboard">Link copied to clipboard!</string>
+    <string name="warning_none_source_active">No active source, default will be enabled!</string>
+    <string name="more_information">More Information :</string>
+    <string name="button_website" translatable="false">Website</string>
+    <string name="button_telegram" translatable="false">Telegram</string>
+    <string name="indonesia" translatable="false">Indonesia</string>
+    <string name="japan" translatable="false">Japan</string>
+    <string name="malaysia" translatable="false">Malaysia</string>
+    <string name="singapore" translatable="false">Singapore</string>
+    <string name="south_korea" translatable="false">South Korea</string>
+
+    <!-- tampilan baru -->
+    <string name="channel_count">%d channels</string>
+    <string name="empty_category">No channels in this category</string>
+    <string name="track_video">Video</string>
+    <string name="track_audio">Audio</string>
+    <string name="track_text">Subtitle</string>
+
+    <!-- fitur baru -->
+    <string name="categories_header">CATEGORIES</string>
+    <string name="density_small">Card size: small</string>
+    <string name="density_medium">Card size: medium</string>
+    <string name="density_large">Card size: large</string>
+    <string name="sleep_timer">Sleep Timer</string>
+    <string name="sleep_off">Off</string>
+    <string name="sleep_15">15 minutes</string>
+    <string name="sleep_30">30 minutes</string>
+    <string name="sleep_45">45 minutes</string>
+    <string name="sleep_60">1 hour</string>
+    <string name="sleep_90">1.5 hours</string>
+    <string name="sleep_120">2 hours</string>
+    <string name="sleep_timer_set">Sleep timer set: %d minutes</string>
+    <string name="sleep_timer_cancelled">Sleep timer turned off</string>
+    <string name="sleep_timer_finished">Sleep timer finished</string>
+    <string name="resume_none">No watch history yet</string>
+    <string name="zap_hint">Channel number</string>
+    <string name="hero_label">CONTINUE WATCHING</string>
+    <string name="main_search_hint">Search channels…</string>
+    <string name="search_type_hint">Type a channel name to search</string>
+    <string name="search_no_result">No channels found</string>
+    <string name="search_result_count">%d results</string>
+    <string name="native_engine">Native engine</string>
+    <string name="settings_title">Settings</string>
+    <string name="epg_title">PROGRAM GUIDE</string>
+    <string name="epg_enabled">Program guide (EPG)</string>
+    <string name="epg_url_hint">EPG URL (XMLTV, optional)</string>
+    <string name="epg_next_at">Next %1$s · %2$s</string>
+    <string name="epg_now_line">Now: %1$s (%2$s–%3$s)</string>
+    <string name="epg_next_line">Next: %1$s (%2$s)</string>
+    <string name="diag_ok">Server reachable (%d ms), but the stream may be offline or blocked.</string>
+    <string name="diag_timeout">Server did not respond (timeout). It may be offline or blocked.</string>
+    <string name="diag_dns">Server address not found (DNS). Check the link or your connection.</string>
+    <string name="diag_refused">Connection refused or server unreachable.</string>
+    <string name="diag_html">The link returned a web page instead of a video stream (login page, blocked, or wrong link).</string>
+    <string name="diag_json">The link returned JSON data, not a video stream. The link may be wrong or expired.</string>
+    <string name="diag_xml">The link returned an XML document, not a video stream.</string>
+    <string name="diag_empty">The server returned an empty response. The channel may be offline.</string>
+    <string name="diag_playlist">The link points to a playlist without a playable stream.</string>
+    <string name="diag_fairplay">This stream is protected by Apple FairPlay, which Android cannot play.</string>
+    <string name="diag_drm_missing">This stream is DRM protected (%s) but no license key is set for this channel.</string>
+    <string name="quality_limit">Max quality</string>
+    <string name="quality_auto">Auto</string>
+    <string name="quality_set">Max quality: %s</string>
+    <string name="stream_stats">Stream info</string>
+    <string name="audio_only_label">AUDIO ONLY</string>
+    <string name="appearance_title">APPEARANCE</string>
+    <string name="animated_background">Animated background</string>
+    <string name="chip_channel">Channels</string>
+    <string name="chip_program">Programs</string>
+    <string name="search_type_hint_program">Type a program title (e.g. news, league)</string>
+    <string name="tools_title">TOOLS</string>
+    <string name="scan_start">Check channel servers</string>
+    <string name="scan_cancel">Cancel check</string>
+    <string name="scan_progress">Checking servers… %d%%</string>
+    <string name="scan_result">Done: %1$d servers reachable, %2$d unreachable</string>
+    <string name="scan_note">Marks each channel: green = fast server, amber = slow, red = unreachable.</string>
+    <string name="voice_prompt">Say a channel or program name</string>
+    <string name="shortcut_resume">Resume</string>
+    <string name="shortcut_resume_long">Resume watching</string>
+    <string name="shortcut_search">Search</string>
+    <string name="shortcut_search_long">Search channels</string>
+    <string name="diag_policy_log">Header patterns tried (HTTP status):</string>
+    <string name="diag_policy_hint">The server keeps rejecting the request. The channel may need a token/session, or it blocks your network or region.</string>
+
+    <!-- tampilan pemutar kotak / layar penuh -->
+    <string name="watch_fullscreen">Watch fullscreen</string>
+    <string name="exit_fullscreen">Exit fullscreen</string>
+    <string name="player_box_hint">Tap the box icon at the top-left of the video to enlarge it</string>
+    <string name="channel_list">Channel list</string>
+    <string name="now_playing">NOW PLAYING</string>
+</resources>

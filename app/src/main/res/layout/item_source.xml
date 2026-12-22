@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="6dp">
+
+    <androidx.appcompat.widget.AppCompatCheckBox
+        android:id="@+id/sw_source"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_toStartOf="@id/btn_remove"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/text_primary"
+        android:textSize="13sp" />
+
+    <ImageButton
+        android:id="@+id/btn_remove"
+        style="@style/ImageButtonBase"
+        android:layout_width="@dimen/btn_settings_size"
+        android:layout_height="@dimen/btn_settings_size"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:padding="12dp"
+        app:srcCompat="@drawable/ic_remove"
+        tools:ignore="ContentDescription" />
+
+</RelativeLayout>

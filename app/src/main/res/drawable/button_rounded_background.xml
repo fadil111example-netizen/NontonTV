@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:bottom="@dimen/btn_background_padding"
+        android:left="@dimen/btn_background_padding"
+        android:right="@dimen/btn_background_padding"
+        android:top="@dimen/btn_background_padding">
+        <selector>
+            <item android:state_pressed="true" android:state_enabled="true">
+                <shape android:shape="oval">
+                    <solid android:color="@color/btn_pressed" />
+                </shape>
+            </item>
+            <item android:state_focused="true" android:state_enabled="true">
+                <shape android:shape="oval">
+                    <solid android:color="@color/btn_focused" />
+                    <stroke android:width="2dp" android:color="#FFFFFF" />
+                </shape>
+            </item>
+            <item android:state_enabled="true">
+                <shape android:shape="oval">
+                    <solid android:color="@android:color/transparent" />
+                </shape>
+            </item>
+            <item android:state_enabled="false">
+                <shape android:shape="oval">
+                    <solid android:color="@color/control_backgorund_disable" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</layer-list>

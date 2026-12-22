@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="btn_background_padding">3dp</dimen>
+    <dimen name="btn_corner_radius">5dp</dimen>
+    <dimen name="btn_channel_width">120dp</dimen>
+    <dimen name="btn_channel_height">80dp</dimen>
+    <dimen name="btn_channel_padding">8dp</dimen>
+    <dimen name="cat_layout_padding_top">10dp</dimen>
+    <dimen name="cat_name_width">240dp</dimen>
+    <dimen name="cat_name_corner">20dp</dimen>
+    <dimen name="cat_name_padding_top_bottom">5dp</dimen>
+    <dimen name="cat_name_padding_end">20dp</dimen>
+    <dimen name="cat_text_size">16sp</dimen>
+    <dimen name="ch_name_corner">20dp</dimen>
+    <dimen name="ch_name_padding">5dp</dimen>
+    <dimen name="player_info_margin_start">20dp</dimen>
+    <dimen name="player_info_margin_space">5dp</dimen>
+    <dimen name="cat_layout_padding_bottom">5dp</dimen>
+    <dimen name="setting_content_margin_top">15dp</dimen>
+    <dimen name="setting_switch_min_height">48dp</dimen>
+    <dimen name="setting_switch_margin">10dp</dimen>
+    <dimen name="btn_control_radius">10dp</dimen>
+    <dimen name="btn_control_size">48dp</dimen>
+    <dimen name="btn_main_size">44dp</dimen>
+    <dimen name="btn_main_margin_top">5dp</dimen>
+    <dimen name="btn_settings_size">48dp</dimen>
+    <dimen name="osd_text_padding_h">8dp</dimen>
+    <dimen name="topbar_height">56dp</dimen>
+    <dimen name="category_panel_width">176dp</dimen>
+    <dimen name="card_logo_height">70dp</dimen>
+    <dimen name="card_corner">16dp</dimen>
+    <dimen name="card_margin">5dp</dimen>
+</resources>

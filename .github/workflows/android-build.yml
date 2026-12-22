@@ -1,0 +1,378 @@
+# =============================================================================================
+#  NontonTV - Build APK otomatis di GitHub Actions
+#
+#  Cara menjalankan:
+#    - push ke branch main / master  -> build debug + release (artifact APK)
+#    - push tag "v*" (contoh v3.1)    -> build + buat GitHub Release berisi APK
+#    - pull request                   -> build debug + release (pengecekan)
+#    - tombol "Run workflow" (manual) -> pilih debug / release / both, dan opsi matikan native
+#
+#  Jika build GAGAL, ada tiga tempat untuk melihat penyebabnya dengan jelas:
+#    1. Halaman Summary run: bagian "Build gagal" berisi penyebab utama dan 60 baris terakhir log.
+#       Error kode Kotlin/Java muncul juga sebagai anotasi merah lengkap dengan nama file dan nomor baris.
+#    2. Log step "Build APK" (ada tanda ::error::).
+#    3. Artifact "build-logs" (bisa diunduh): berisi sdk-setup.log, native-setup.log, build.log,
+#       dan laporan Gradle. Artifact ini selalu diunggah, berhasil maupun gagal.
+#
+#  Mesin native C++ (NDK 28 + CMake) bersifat opsional: jika toolchain native gagal, workflow otomatis
+#  mengulang build tanpa native (memakai fallback Kotlin) dan memberi peringatan di Summary.
+#
+#  APK release DITANDATANGANI:
+#    - Jika Secrets diisi -> memakai keystore milikmu:  KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+#    - Jika tidak diisi   -> memakai keystore sementara buatan CI.
+# =============================================================================================
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Jenis build'
+        type: choice
+        options: [ both, debug, release ]
+        default: both
+      disable_native:
+        description: 'Matikan mesin native C++ (NDK)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  JAVA_VERSION: '17'
+  ANDROID_API: '34'
+  BUILD_TOOLS: '34.0.0'   # versi resmi di repository Google (34.0.4 tidak ada di SDK resmi)
+  CMAKE_VERSION: '3.22.1'
+  LOG_DIR: ${{ github.workspace }}/ci-logs
+
+jobs:
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write   # hanya untuk membuat GitHub Release saat push tag
+
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan folder log
+        run: mkdir -p "$LOG_DIR"
+
+      - name: Cari folder proyek (yang berisi gradlew)
+        run: |
+          if [ -f gradlew ]; then
+            dir="."
+          else
+            found="$(find . -maxdepth 3 -name gradlew -not -path './.git/*' | head -n 1)"
+            if [ -z "$found" ]; then
+              echo "::error title=Proyek tidak ditemukan::File gradlew tidak ditemukan di repository."
+              exit 1
+            fi
+            dir="$(dirname "$found")"
+          fi
+          echo "PROJECT_DIR=$dir" >> "$GITHUB_ENV"
+          echo "Folder proyek: $dir"
+
+      - name: Validasi Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: Pasang JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: gradle
+
+      # Memakai Android SDK bawaan runner (tanpa action pihak ketiga) supaya lebih stabil.
+      - name: Pasang Android SDK
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          mkdir -p "$SDK_ROOT" 2>/dev/null || sudo mkdir -p "$SDK_ROOT"
+          if [ ! -w "$SDK_ROOT" ]; then
+            echo "Folder SDK tidak bisa ditulis, mengubah kepemilikan..."
+            sudo chown -R "$(id -u):$(id -g)" "$SDK_ROOT"
+          fi
+
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            echo "sdkmanager bawaan tidak ada, mengunduh command-line tools..."
+            curl -fsSL -o "$RUNNER_TEMP/cmdtools.zip" \
+              https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            rm -rf "$RUNNER_TEMP/cmdtools"
+            unzip -q -o "$RUNNER_TEMP/cmdtools.zip" -d "$RUNNER_TEMP/cmdtools"
+            mkdir -p "$SDK_ROOT/cmdline-tools"
+            rm -rf "$SDK_ROOT/cmdline-tools/latest"
+            mv "$RUNNER_TEMP/cmdtools/cmdline-tools" "$SDK_ROOT/cmdline-tools/latest"
+          fi
+
+          {
+            echo "ANDROID_HOME=$SDK_ROOT"
+            echo "ANDROID_SDK_ROOT=$SDK_ROOT"
+          } >> "$GITHUB_ENV"
+          {
+            echo "$SDK_ROOT/cmdline-tools/latest/bin"
+            echo "$SDK_ROOT/platform-tools"
+          } >> "$GITHUB_PATH"
+
+          echo "Menerima lisensi SDK..."
+          ( set +o pipefail; yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > "$LOG_DIR/sdk-licenses.log" 2>&1 ) || true
+
+          echo "Memasang paket SDK..."
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install \
+            "platform-tools" "platforms;android-${ANDROID_API}" "build-tools;${BUILD_TOOLS}" \
+            2>&1 | tee "$LOG_DIR/sdk-setup.log"
+
+          for d in "platforms/android-${ANDROID_API}" "build-tools/${BUILD_TOOLS}"; do
+            if [ ! -d "$SDK_ROOT/$d" ]; then
+              echo "::error title=Android SDK gagal dipasang::Paket $d tidak ada. Lihat artifact build-logs/sdk-setup.log"
+              exit 1
+            fi
+          done
+          echo "Android SDK siap di $SDK_ROOT"
+
+      - name: Pasang CMake dan NDK 28 (mesin native C++)
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.disable_native) }}
+        run: |
+          # Opsional: kegagalan di sini tidak menghentikan build (native otomatis nonaktif).
+          set +e
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          {
+            echo "== CMake =="
+            "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "cmake;${CMAKE_VERSION}" 2>&1 \
+              || echo "::warning title=CMake::CMake gagal dipasang, build lanjut tanpa mesin native."
+
+            echo "== Mencari NDK 28 yang tersedia =="
+            NDK="$("$SDKMANAGER" --sdk_root="$ANDROID_HOME" --list 2>/dev/null \
+                   | grep -oE 'ndk;28\.[0-9.]+' | sort -uV | tail -n 1)"
+            [ -z "$NDK" ] && NDK="ndk;28.2.13676358"
+            echo "Memasang $NDK"
+            if "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "$NDK" 2>&1; then
+              echo "NDK terpasang: $NDK"
+            else
+              echo "::warning title=NDK::NDK 28 gagal dipasang, build lanjut tanpa mesin native."
+            fi
+          } 2>&1 | tee "$LOG_DIR/native-setup.log"
+          exit 0
+
+      - name: Siapkan local.properties dan izin gradlew
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          echo "sdk.dir=${ANDROID_HOME}" > local.properties
+          chmod +x gradlew
+          mkdir -p dist
+
+      - name: Informasi lingkungan
+        run: |
+          {
+            echo "== Java =="; java -version 2>&1
+            echo "== ANDROID_HOME =="; echo "$ANDROID_HOME"
+            echo "== Isi SDK =="; ls "$ANDROID_HOME" "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/ndk" "$ANDROID_HOME/cmake" 2>&1
+            echo "== Disk =="; df -h / 2>&1
+            echo "== Memori =="; free -m 2>&1
+          } | tee "$LOG_DIR/environment.log"
+
+      - name: Build APK
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          set -o pipefail
+          BUILD_TYPE="${{ inputs.build_type }}"
+          case "$BUILD_TYPE" in
+            debug)   TASKS="assembleDebug" ;;
+            release) TASKS="assembleRelease" ;;
+            *)       TASKS="assembleDebug assembleRelease" ;;
+          esac
+          NATIVE_FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.disable_native }}" = "true" ]; then
+            NATIVE_FLAG="-PdisableNative=true"
+          fi
+
+          run_gradle() {
+            ./gradlew --no-daemon --stacktrace --console=plain --warning-mode=summary \
+              "-Dorg.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8" "$@"
+          }
+
+          echo "Task: $TASKS $NATIVE_FLAG"
+          set +e
+          run_gradle $NATIVE_FLAG $TASKS 2>&1 | tee "$LOG_DIR/build.log"
+          status=${PIPESTATUS[0]}
+          set -e
+
+          # Jika yang gagal adalah toolchain native (NDK/CMake), ulangi tanpa native.
+          if [ "$status" -ne 0 ] && [ -z "$NATIVE_FLAG" ] && grep -qE \
+            "(:app:(configureCMake|buildCMake|externalNativeBuild|generateJsonModel|configureNdkBuild)[A-Za-z]*.*FAILED)|CMake Error|ninja: build stopped|clang(\+\+)?: error|No version of NDK matched|did not have a source.properties" \
+            "$LOG_DIR/build.log"; then
+            echo "::warning title=Mesin native gagal::Build native gagal, mengulang tanpa native (fallback Kotlin). Lihat build-native-gagal.log"
+            cp "$LOG_DIR/build.log" "$LOG_DIR/build-native-gagal.log"
+            echo "NATIVE_FALLBACK=1" >> "$GITHUB_ENV"
+            set +e
+            run_gradle -PdisableNative=true $TASKS 2>&1 | tee "$LOG_DIR/build.log"
+            status=${PIPESTATUS[0]}
+            set -e
+          fi
+
+          if [ "$status" -ne 0 ]; then
+            echo "::error title=Build gagal::Gradle keluar dengan kode $status. Lihat ringkasan di halaman Summary atau artifact build-logs."
+          fi
+          exit "$status"
+
+      - name: Kumpulkan APK debug
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          find app/build/outputs/apk/debug -name '*.apk' -exec cp -v {} dist/ \; 2>/dev/null || true
+
+      - name: Tanda tangani APK release
+        working-directory: ${{ env.PROJECT_DIR }}
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KS_KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -e
+          if [ ! -d app/build/outputs/apk/release ]; then
+            echo "Tidak ada build release, lewati penandatanganan."
+            exit 0
+          fi
+
+          KEYSTORE="$RUNNER_TEMP/release.keystore"
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] && [ -n "$KS_ALIAS" ]; then
+            echo "$KS_B64" | base64 -d > "$KEYSTORE"
+            ALIAS="$KS_ALIAS"
+            STORE_PASS="$KS_PASS"
+            KEY_PASS="${KS_KEY_PASS:-$KS_PASS}"
+            echo "SIGNING_MODE=keystore milikmu (Secrets)" >> "$GITHUB_ENV"
+          else
+            echo "::notice::Secrets keystore tidak diisi, memakai keystore sementara CI."
+            ALIAS="nontontv-ci"
+            STORE_PASS="android"
+            KEY_PASS="android"
+            keytool -genkeypair -keystore "$KEYSTORE" -alias "$ALIAS" -keyalg RSA -keysize 2048 \
+              -validity 10000 -storepass "$STORE_PASS" -keypass "$KEY_PASS" \
+              -dname "CN=NontonTV CI, O=NontonTV, C=ID" >/dev/null 2>&1
+            echo "SIGNING_MODE=keystore sementara CI" >> "$GITHUB_ENV"
+          fi
+
+          BT="$ANDROID_HOME/build-tools/${BUILD_TOOLS}"
+          for apk in $(find app/build/outputs/apk/release -name '*.apk'); do
+            base="$(basename "$apk" .apk)"
+            base="${base%-unsigned}"
+            aligned="$RUNNER_TEMP/${base}-aligned.apk"
+            signed="dist/${base}-signed.apk"
+            "$BT/zipalign" -p -f 4 "$apk" "$aligned"
+            "$BT/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$ALIAS" \
+              --ks-pass "pass:$STORE_PASS" --key-pass "pass:$KEY_PASS" \
+              --out "$signed" "$aligned"
+            "$BT/apksigner" verify "$signed"
+            echo "APK release ditandatangani: $signed"
+          done
+
+      - name: Ringkasan build
+        if: always()
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          {
+            echo "## Hasil build NontonTV"
+            echo
+            if [ -f "$LOG_DIR/build.log" ]; then
+              echo "- Mesin native: $(grep -m1 'NontonTV native engine' "$LOG_DIR/build.log" || echo 'tidak terdeteksi')"
+            fi
+            if [ "${NATIVE_FALLBACK:-0}" = "1" ]; then
+              echo "- ⚠️ Build native gagal, APK dibuat **tanpa** mesin native (fallback Kotlin). Detail: build-native-gagal.log di artifact build-logs."
+            fi
+            echo "- Tanda tangan release: ${SIGNING_MODE:-tidak ada build release}"
+            echo
+            echo "| File | Ukuran |"
+            echo "|---|---|"
+            for f in dist/*.apk; do
+              [ -e "$f" ] || continue
+              echo "| \`$(basename "$f")\` | $(du -h "$f" | cut -f1) |"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Hanya saat gagal: tampilkan penyebab utama dengan jelas.
+      - name: Penyebab error (ringkasan)
+        if: failure()
+        run: |
+          set +e
+          LOG="$LOG_DIR/build.log"
+          [ -f "$LOG" ] || LOG="$(ls "$LOG_DIR"/*.log 2>/dev/null | head -n 1)"
+          {
+            echo "## ❌ Build gagal"
+            echo
+            if [ -z "$LOG" ] || [ ! -f "$LOG" ]; then
+              echo "Tidak ada log build. Kemungkinan gagal sebelum Gradle berjalan (pemasangan SDK/JDK)."
+              echo "Buka log step yang bertanda merah, atau unduh artifact **build-logs**."
+            else
+              echo "### Penyebab utama"
+              echo '```'
+              grep -nE "^e: |error: |FAILURE: Build failed|What went wrong|Execution failed for task|Could not (resolve|find|download|install|get)|Unsupported|A problem occurred|Caused by:|AAPT: error|Duplicate class|SDK location not found|No space left" "$LOG" | head -n 40
+              echo '```'
+              echo
+              echo "### 60 baris terakhir log"
+              echo '```'
+              tail -n 60 "$LOG"
+              echo '```'
+              echo
+              echo "Log lengkap: artifact **build-logs** (build.log)."
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+          # Anotasi merah per error (nama file + nomor baris) pada halaman Summary
+          if [ -f "$LOG" ]; then
+            count=0
+            while IFS= read -r line; do
+              if [[ "$line" =~ ^e:\ file://(.*):([0-9]+):([0-9]+)\ (.*)$ ]]; then
+                file="${BASH_REMATCH[1]#${GITHUB_WORKSPACE}/}"
+                echo "::error file=${file},line=${BASH_REMATCH[2]},col=${BASH_REMATCH[3]},title=Kotlin::${BASH_REMATCH[4]}"
+                count=$((count+1))
+              elif [[ "$line" =~ ^(/.*\.java):([0-9]+):\ error:\ (.*)$ ]]; then
+                file="${BASH_REMATCH[1]#${GITHUB_WORKSPACE}/}"
+                echo "::error file=${file},line=${BASH_REMATCH[2]},title=Java::${BASH_REMATCH[3]}"
+                count=$((count+1))
+              fi
+              [ "$count" -ge 20 ] && break
+            done < "$LOG"
+            wrong="$(grep -A8 -m1 'What went wrong' "$LOG" | tr '\n' ' ')"
+            [ -n "$wrong" ] && echo "::error title=Gradle::${wrong}"
+          fi
+          exit 0
+
+      # Log selalu diunggah (berhasil maupun gagal) supaya mudah diunduh.
+      - name: Unggah log build
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            ci-logs/
+            ${{ env.PROJECT_DIR }}/app/build/reports/
+            ${{ env.PROJECT_DIR }}/hs_err_pid*.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Unggah APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NontonTV-APK
+          path: ${{ env.PROJECT_DIR }}/dist/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Buat GitHub Release (hanya saat push tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.PROJECT_DIR }}/dist/*.apk
+          generate_release_notes: true

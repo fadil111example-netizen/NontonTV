@@ -1,0 +1,167 @@
+<resources>
+    <!-- some text -->
+    <string name="text_presents">.: PaijemDev Mempersembahkan :.</string>
+    <string name="app_tagline_one">Gratis - OpenSource - Tanpa Iklan</string>
+    <string name="app_tagline_two">Ringan - Simpel - Minimalis</string>
+    <string name="thanks_to">Terimakasih Kepada :</string>
+    <string name="thanks_for_support">iptv-org utk playlist dan orang² yg mendukung proyek ini 😘</string>
+    <string name="btn_retry">Coba Ulang</string>
+    <string name="btn_retry_count">Coba Ulang (%d)</string>
+    <string name="btn_close">Keluar</string>
+    <string name="no_network">Tidak ada koneksi internet!</string>
+    <string name="press_back_twice_exit_app">Tekan lagi untuk keluar dari aplikasi!</string>
+    <string name="press_back_twice_exit_player">Tekan lagi untuk keluar dari pemutar!</string>
+    <string name="track_selection_title">Pilih trek</string>
+    <string name="error_unsupported">Media menyertakan trek %s, tetapi tidak ada yang dapat diputar oleh perangkat ini</string>
+    <string name="playback_speed">Kecepatan Pemutaran</string>
+    <string name="speed_0_25">0.25</string>
+    <string name="speed_0_5">0.5</string>
+    <string name="speed_0_75">0.75</string>
+    <string name="speed_normal">Normal</string>
+    <string name="speed_1_25">1.25</string>
+    <string name="speed_1_5">1.5</string>
+    <string name="speed_1_75">1.75</string>
+    <string name="speed_2">2</string>
+    <string name="screen_size">Ukuran Layar</string>
+    <string name="mode_fit">Pas Layar</string>
+    <string name="mode_fixed_width">Lebar Tetap</string>
+    <string name="mode_fixed_height">Tinggi Tetap</string>
+    <string name="mode_fill">Isi Layar</string>
+    <string name="mode_zoom">Perbesar</string>
+    <string name="must_allow_permissions">Kamu harus mengizinkan semua permintaan izin agar aplikasi ini berfungsi dengan baik!</string>
+    <string name="search_channel">Cari Saluran</string>
+    <string name="name_channel">Nama Saluran</string>
+    <string name="top_category">Kategori paling atas</string>
+    <string name="bottom_category">Kategori paling bawah</string>
+    <string name="playlist_cant_be_parsed">Playlist tidak ada, tidak bisa diuraikan?</string>
+    <string name="btn_next_channel">Saluran Berikutnya</string>
+    <string name="player_error_message" formatted="false">...</string>
+    <string name="device_not_support_drm">Perangkat anda tidak mendukung DRM %s!</string>
+    <string name="favorite_channel">Saluran Favorit</string>
+    <string name="removed_from_favorite">%s telah dihapus dari Favorit</string>
+    <string name="added_into_favorite">%s telah ditambahkan ke Favorit</string>
+    <string name="already_in_favorite">%s sudah ada dalam Favorite</string>
+    <string name="status_checking_permission">status: mengecek perijinan…</string>
+    <string name="status_checking_new_update">status: mengecek rilisan terbaru…</string>
+    <string name="status_preparing_playlist">status: mempersiapkan playlist…</string>
+
+    <!-- alert playlist error -->
+    <string name="playlist_updated">Playlist sudah diperbaharui!</string>
+    <string name="dialog_retry">Coba lagi</string>
+    <string name="dialog_cached">Gunakan cache</string>
+    <string name="player_playback_error">Kesalahan Pemutaran</string>
+    <string name="player_no_playlist">Kita punya masalah dgn playlist</string>
+    <string name="player_no_channel">Tidak ada saluran utk diputar</string>
+    <string name="player_playdata_error">Tidak bisa memprocess data putar</string>
+
+    <!-- alert update -->
+    <string name="alert_new_update">Pembaharuan</string>
+    <string name="dialog_download">Unduh APK</string>
+    <string name="dialog_ignore">Abaikan</string>
+    <string name="message_update" formatted="false">...</string>
+    <string name="message_update_no_changelog">\n• lain-lain</string>
+
+    <!-- settings -->
+    <string name="settings">Pengaturan</string>
+    <string name="startup">App Mulai</string>
+    <string name="launch_at_boot">Jalankan App saat Boot</string>
+    <string name="play_last_watched">Putar Terakhir Dilihat</string>
+    <string name="playlist">Daftar Putar</string>
+    <string name="sort_favorite">Urutkan Favorit</string>
+    <string name="sort_category">Urutkan Kategori</string>
+    <string name="sort_channel">Urutkan Saluran</string>
+    <string name="player">Pemutar</string>
+    <string name="optimize_prebuffer">Mengoptimalkan Prebuffer</string>
+    <string name="reverse_player_navigation">Navigasi DPAD Terbalik</string>
+    <string name="tab_about">Tentang</string>
+    <string name="tab_sources">Daftar Putar</string>
+    <string name="tab_app">Aplikasi</string>
+    <string name="input_url">URL Tautan</string>
+    <string name="title_select_file_json">Pilih File Json</string>
+    <string name="null_playlist">No playlists that can be displayed. Check your settings!</string>
+    <string name="checking_url">memeriksa tautan…</string>
+    <string name="link_error">Tautan Bermasalah!</string>
+    <string name="link_copied_to_clipboard">Tautan disalin ke papan klip!</string>
+    <string name="warning_none_source_active">Tidak ada sumber yang aktif, default akan diaktifkan!</string>
+    <string name="more_information">Informasi Lain :</string>
+
+    <!-- tampilan baru -->
+    <string name="channel_count">%d channel</string>
+    <string name="empty_category">Tidak ada channel di kategori ini</string>
+    <string name="track_video">Video</string>
+    <string name="track_audio">Audio</string>
+    <string name="track_text">Subtitle</string>
+
+    <!-- fitur baru -->
+    <string name="categories_header">KATEGORI</string>
+    <string name="density_small">Ukuran kartu: kecil</string>
+    <string name="density_medium">Ukuran kartu: sedang</string>
+    <string name="density_large">Ukuran kartu: besar</string>
+    <string name="sleep_timer">Timer Tidur</string>
+    <string name="sleep_off">Mati</string>
+    <string name="sleep_15">15 menit</string>
+    <string name="sleep_30">30 menit</string>
+    <string name="sleep_45">45 menit</string>
+    <string name="sleep_60">1 jam</string>
+    <string name="sleep_90">1,5 jam</string>
+    <string name="sleep_120">2 jam</string>
+    <string name="sleep_timer_set">Timer tidur aktif: %d menit</string>
+    <string name="sleep_timer_cancelled">Timer tidur dimatikan</string>
+    <string name="sleep_timer_finished">Timer tidur selesai</string>
+    <string name="resume_none">Belum ada riwayat tontonan</string>
+    <string name="zap_hint">Nomor channel</string>
+    <string name="hero_label">LANJUTKAN MENONTON</string>
+    <string name="main_search_hint">Cari channel…</string>
+    <string name="search_type_hint">Ketik nama channel untuk mencari</string>
+    <string name="search_no_result">Channel tidak ditemukan</string>
+    <string name="search_result_count">%d hasil</string>
+    <string name="native_engine">Mesin native</string>
+    <string name="settings_title">Pengaturan</string>
+    <string name="epg_title">PANDUAN ACARA</string>
+    <string name="epg_enabled">Panduan acara (EPG)</string>
+    <string name="epg_url_hint">URL EPG (XMLTV, opsional)</string>
+    <string name="epg_next_at">Berikut %1$s · %2$s</string>
+    <string name="epg_now_line">Sekarang: %1$s (%2$s–%3$s)</string>
+    <string name="epg_next_line">Berikut: %1$s (%2$s)</string>
+    <string name="diag_ok">Server dapat dijangkau (%d ms), tetapi stream mungkin sedang mati atau diblokir.</string>
+    <string name="diag_timeout">Server tidak merespons (timeout). Mungkin mati atau diblokir.</string>
+    <string name="diag_dns">Alamat server tidak ditemukan (DNS). Periksa link atau koneksi kamu.</string>
+    <string name="diag_refused">Koneksi ditolak atau server tidak dapat dijangkau.</string>
+    <string name="diag_html">Link mengembalikan halaman web, bukan stream video (halaman login, diblokir, atau link salah).</string>
+    <string name="diag_json">Link mengembalikan data JSON, bukan stream video. Link mungkin salah atau kedaluwarsa.</string>
+    <string name="diag_xml">Link mengembalikan dokumen XML, bukan stream video.</string>
+    <string name="diag_empty">Server mengirim respons kosong. Channel mungkin sedang offline.</string>
+    <string name="diag_playlist">Link mengarah ke playlist yang tidak berisi stream yang bisa diputar.</string>
+    <string name="diag_fairplay">Stream ini dilindungi Apple FairPlay yang tidak bisa diputar di Android.</string>
+    <string name="diag_drm_missing">Stream ini dilindungi DRM (%s) tetapi kunci lisensi untuk channel ini belum diisi.</string>
+    <string name="quality_limit">Batas kualitas</string>
+    <string name="quality_auto">Otomatis</string>
+    <string name="quality_set">Kualitas maks: %s</string>
+    <string name="stream_stats">Info stream</string>
+    <string name="audio_only_label">HANYA AUDIO</string>
+    <string name="appearance_title">TAMPILAN</string>
+    <string name="animated_background">Latar belakang animasi</string>
+    <string name="chip_channel">Channel</string>
+    <string name="chip_program">Acara</string>
+    <string name="search_type_hint_program">Ketik judul acara (contoh: berita, liga)</string>
+    <string name="tools_title">ALAT</string>
+    <string name="scan_start">Periksa server channel</string>
+    <string name="scan_cancel">Batalkan pemeriksaan</string>
+    <string name="scan_progress">Memeriksa server… %d%%</string>
+    <string name="scan_result">Selesai: %1$d server dapat dijangkau, %2$d tidak dapat dijangkau</string>
+    <string name="scan_note">Menandai tiap channel: hijau = server cepat, kuning = lambat, merah = tidak terjangkau.</string>
+    <string name="voice_prompt">Ucapkan nama channel atau acara</string>
+    <string name="shortcut_resume">Lanjutkan</string>
+    <string name="shortcut_resume_long">Lanjutkan menonton</string>
+    <string name="shortcut_search">Cari</string>
+    <string name="shortcut_search_long">Cari channel</string>
+    <string name="diag_policy_log">Pola header yang sudah dicoba (status HTTP):</string>
+    <string name="diag_policy_hint">Server terus menolak permintaan. Channel mungkin butuh token/sesi, atau memblokir jaringan atau wilayahmu.</string>
+
+    <!-- tampilan pemutar kotak / layar penuh -->
+    <string name="watch_fullscreen">Tonton Layar Penuh</string>
+    <string name="exit_fullscreen">Keluar Layar Penuh</string>
+    <string name="player_box_hint">Ketuk ikon kotak di kiri atas video untuk memperbesar</string>
+    <string name="channel_list">Daftar channel</string>
+    <string name="now_playing">SEDANG DIPUTAR</string>
+</resources>

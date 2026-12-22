@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/group_sleep_1">
+        <item
+            android:id="@+id/sleep_back"
+            android:icon="@drawable/ic_clear"
+            android:title="@string/sleep_timer" />
+    </group>
+    <group android:id="@+id/group_sleep_2">
+        <item
+            android:id="@+id/sleep_off"
+            android:title="@string/sleep_off" />
+        <item
+            android:id="@+id/sleep_15"
+            android:title="@string/sleep_15" />
+        <item
+            android:id="@+id/sleep_30"
+            android:title="@string/sleep_30" />
+        <item
+            android:id="@+id/sleep_45"
+            android:title="@string/sleep_45" />
+        <item
+            android:id="@+id/sleep_60"
+            android:title="@string/sleep_60" />
+        <item
+            android:id="@+id/sleep_90"
+            android:title="@string/sleep_90" />
+        <item
+            android:id="@+id/sleep_120"
+            android:title="@string/sleep_120" />
+    </group>
+</menu>

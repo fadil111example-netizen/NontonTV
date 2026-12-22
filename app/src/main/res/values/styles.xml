@@ -1,0 +1,131 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Tema utama aplikasi -->
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/color_primary</item>
+        <item name="colorPrimaryDark">@color/bg_main</item>
+        <item name="colorAccent">@color/color_accent</item>
+        <item name="colorControlActivated">@color/color_accent</item>
+        <item name="colorControlHighlight">#33A99DFF</item>
+        <item name="alertDialogTheme">@style/AppAlertDialog</item>
+        <item name="android:windowBackground">@color/bg_main</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:ignore="NewApi">shortEdges</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+        <item name="android:windowTranslucentStatus">true</item>
+    </style>
+
+    <style name="AppThemePlayer" parent="AppTheme">
+        <item name="background">@android:color/black</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:keepScreenOn">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <!-- Dialog peringatan (modern, sudut membulat) -->
+    <style name="AppAlertDialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="colorAccent">@color/color_accent</item>
+        <item name="android:windowBackground">@drawable/bg_dialog_alert</item>
+        <item name="android:windowMinWidthMajor">45%</item>
+        <item name="android:windowMinWidthMinor">80%</item>
+    </style>
+
+    <style name="SettingsDialogThemeOverlay" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:windowSoftInputMode">adjustPan</item>
+    </style>
+
+    <!-- Tombol ikon -->
+    <style name="ImageButtonBase" parent="Widget.AppCompat.ImageButton">
+        <item name="android:background">@drawable/button_rounded_background</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+    </style>
+
+    <style name="ImageButtonControl" parent="ImageButtonBase">
+        <item name="android:background">@drawable/button_control_background</item>
+        <item name="android:layout_width">@dimen/btn_control_size</item>
+        <item name="android:layout_height">@dimen/btn_control_size</item>
+    </style>
+
+    <style name="ImageButtonClose" parent="ImageButtonBase">
+        <item name="android:background">@drawable/button_lock_background</item>
+        <item name="android:layout_width">@dimen/btn_control_size</item>
+        <item name="android:layout_height">@dimen/btn_control_size</item>
+    </style>
+
+    <style name="ImageButtonMain" parent="ImageButtonBase">
+        <item name="android:layout_width">@dimen/btn_main_size</item>
+        <item name="android:layout_height">@dimen/btn_main_size</item>
+        <item name="android:layout_marginTop">@dimen/btn_main_margin_top</item>
+    </style>
+
+    <style name="ImageButtonTop" parent="ImageButtonBase">
+        <item name="android:layout_width">@dimen/btn_main_size</item>
+        <item name="android:layout_height">@dimen/btn_main_size</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+
+    <!-- Tombol teks -->
+    <style name="ButtonFilled" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_button_filled</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:minWidth">96dp</item>
+        <item name="android:paddingStart">22dp</item>
+        <item name="android:paddingEnd">22dp</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+    </style>
+
+    <style name="ButtonOutline" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_button_outline</item>
+        <item name="android:textColor">@color/color_accent</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:minWidth">96dp</item>
+        <item name="android:paddingStart">22dp</item>
+        <item name="android:paddingEnd">22dp</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+    </style>
+
+    <!-- Chip pilihan (mode pencarian) -->
+    <style name="ChipText" parent="TextAppearance.AppCompat.Small">
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:textColor">@color/chip_text_color</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Judul bagian pada pengaturan -->
+    <style name="SectionTitle" parent="TextAppearance.AppCompat.Small">
+        <item name="android:textColor">@color/color_accent</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <!-- Baris switch pada pengaturan -->
+    <style name="SettingSwitch" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/setting_switch_min_height</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+</resources>

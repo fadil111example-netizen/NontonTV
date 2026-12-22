@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:ignore="ContentDescription">
+
+    <RelativeLayout
+        android:id="@+id/layout_input"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="6dp">
+
+        <ImageButton
+            android:id="@+id/btn_pick"
+            style="@style/ImageButtonBase"
+            android:layout_width="@dimen/btn_settings_size"
+            android:layout_height="@dimen/btn_settings_size"
+            android:layout_centerVertical="true"
+            android:padding="11dp"
+            app:srcCompat="@drawable/ic_pick_file" />
+
+        <ImageButton
+            android:id="@+id/btn_add"
+            style="@style/ImageButtonBase"
+            android:layout_width="@dimen/btn_settings_size"
+            android:layout_height="@dimen/btn_settings_size"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:padding="11dp"
+            app:srcCompat="@drawable/ic_add_url" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/text_field"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@+id/btn_add"
+            android:layout_toEndOf="@+id/btn_pick"
+            android:hint="@string/input_url"
+            app:endIconMode="clear_text"
+            app:hintTextColor="@color/color_accent">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/input_source"
+                style="@style/TextAppearance.AppCompat.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/setting_content_margin_top"
+                android:focusable="true"
+                android:imeOptions="actionDone"
+                android:inputType="textUri"
+                android:lines="1"
+                android:maxLines="1"
+                android:nextFocusRight="@id/btn_add"
+                android:textColor="@color/text_primary" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </RelativeLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_weight="1"
+        android:fadeScrollbars="false"
+        android:scrollbars="vertical">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_sources"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_section"
+            tools:listitem="@layout/item_source" />
+
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

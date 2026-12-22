@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/card_margin"
+    android:background="@drawable/bg_channel_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:padding="6dp"
+    android:stateListAnimator="@animator/press_scale"
+    tools:ignore="ContentDescription">
+
+    <FrameLayout
+        android:id="@+id/logo_container"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/card_logo_height"
+        android:background="@drawable/bg_channel_logo">
+
+        <ImageView
+            android:id="@+id/img_logo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            tools:src="@drawable/ic_channel_placeholder" />
+
+        <TextView
+            android:id="@+id/text_fav"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="4dp"
+            android:text="★"
+            android:textColor="#FFC107"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:ignore="HardcodedText"
+            tools:visibility="visible" />
+
+        <View
+            android:id="@+id/view_health"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_gravity="top|start"
+            android:layout_margin="6dp"
+            android:visibility="gone"
+            tools:background="@drawable/dot_green"
+            tools:visibility="visible" />
+
+        <ImageView
+            android:id="@+id/view_last"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_last_badge"
+            android:padding="4dp"
+            android:src="@drawable/ic_player_play"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/text_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:gravity="center_horizontal"
+        android:lines="2"
+        android:maxLines="2"
+        android:textColor="@color/text_primary"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        tools:text="NAMA CHANNEL YANG PANJANG" />
+
+    <TextView
+        android:id="@+id/text_now"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:ellipsize="end"
+        android:gravity="center_horizontal"
+        android:maxLines="1"
+        android:textColor="@color/accent_cyan"
+        android:textSize="10sp"
+        android:visibility="gone"
+        tools:text="▶ Berita Malam"
+        tools:visibility="visible" />
+
+    <ProgressBar
+        android:id="@+id/epg_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="6dp"
+        android:max="100"
+        android:progressDrawable="@drawable/bg_epg_progress"
+        android:visibility="gone"
+        tools:progress="40"
+        tools:visibility="visible" />
+
+</LinearLayout>
