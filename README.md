@@ -1,107 +1,111 @@
-# NontonTV
+<div align="center">
 
-Nonton siaran televisi dimana aja dan kapan aja, asalkan kuota banyak & internet kenceng. Cocok untuk dipasang ke android stb/box. Aplikasi bisa diunduh [disini](https://github.com/hariimurti/NontonTV/releases).
+<img src="docs/icon.png" width="132" alt="Nonton TV" />
 
+# Nonton TV
 
-# PERINGATAN & LARANGAN
-# DILARANG MEMPERJUAL-BELIKAN SOURCE-CODE/APLIKASI INI!!!
-# HARAP MENCANTUMKAN CREDIT, BILA MANA ANDA MAU MENGEDIT/MEMPUBLISH APLIKASI INI DENGAN NAMA LAIN!!!
+**Aplikasi TV live streaming modern untuk Android, Android TV & STB.**
+Gratis · Tanpa iklan · Tanpa tracking · Halus di semua layar.
 
+![Platform](https://img.shields.io/badge/Android-5.0%2B-7C6CF6?style=for-the-badge&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-Media3-35D0E8?style=for-the-badge&logo=kotlin&logoColor=white)
+![Native](https://img.shields.io/badge/C%2B%2B-NDK%20Engine-FF5470?style=for-the-badge&logo=cplusplus&logoColor=white)
 
-## Fitur
-- tidak perlu langganan
-- bebas iklan, bebas dari tracking, apk relatif kecil
-- tampilan simpel, tdk butuh banyak interaksi
-- otomatis mencoba putar kembali jika tayangan putus/error
-- pin/unpin saluran favorit (pencet saluran agak lama)
-- bisa pilih kualitas video, audio, maupun subtitle (bila tayangan mendukung)
-- support screen mode : fit, fill, zoom, fixed witdh, fixed height
-- support picture-to-picture
-- support remote dpad
-- support playlist json (nontontv) & m3u biasa
-- support playlist kustom (lokal, maupun tautan)
-- support protocol rtmp
-- jalankan aplikasi saat booting
-- otomatis putar terakhir dilihat saat menjalankan aplikasi
-- dan lain-lain
+<img src="docs/banner.jpg" width="720" alt="Banner Nonton TV" />
 
+</div>
 
-## Navigasi Player
-- DPAD PLAY-PAUSE = play / pause channel
-- DPAD REWIND-FORWARD = seek back / forward
-- DPAD LEFF, MEDIA PREVIOUS, SWIPE RIGHT = channel sebelumnya
-- DPAD RIGHT, MEDIA NEXT, SWIPE LEFT = channel selanjutnya
-- DPAD UP, PAGE UP, SWIPE DOWN = kategori sebelumnya
-- DPAD DOWN, PAGE DOWN, SWIPE UP = kategori selanjutnya
-- DPAD MENU = buka pengaturan
-- DPAD CENTER = tampilkan kontrol player
+---
 
+## ✨ Sorotan
 
-## Screenshots
-<img src="./screenshot/main_landscape.png" width=320><img src="./screenshot/player_live.jpg" width=320><img src="./screenshot/player_vod.jpg" width=320><img src="./screenshot/player_track.png" width=320>
+| | |
+|---|---|
+| 🎨 **Desain "Aurora"** | Tema gelap bernuansa ungu–cyan, kartu kaca, animasi halus, splash screen baru dengan latar aurora. |
+| 📺 **Pemutar bersih** | Layar video **tanpa teks overlay** (nama channel / kategori / "CH • DASH • kualitas" sudah dihapus). Info channel ada di kartu di bawah video. |
+| 🧭 **Kontrol rapi** | Tombol media di tengah, alat di bawah — tidak lagi saling menumpuk di layar potret. |
+| 📡 **Banyak format** | HLS, DASH, Smooth Streaming, RTMP, DRM (ClearKey / Widevine / PlayReady). |
+| 📋 **Playlist fleksibel** | JSON NontonTV & M3U biasa, dari tautan maupun berkas lokal. |
+| 🎮 **Remote & sentuh** | D-Pad penuh untuk TV box, gestur geser untuk ponsel. |
 
-<img src="./screenshot/main_portrait.jpg" height=180><img src="./screenshot/player_pip.jpg" height=180><img src="./screenshot/setting_source.jpg" height=180><img src="./screenshot/setting_app.jpg" height=180>
+## 🚀 Fitur
 
+**Menonton**
+- Putar ulang otomatis bila tayangan putus / error
+- Pilih kualitas video, audio, dan subtitle
+- Mode layar: fit, fill, zoom, fixed width, fixed height
+- Picture-in-Picture
+- Kecepatan putar & **timer tidur** (sleep timer)
+- Kunci layar agar tidak tersentuh tanpa sengaja
+- **Panduan acara (EPG)** — sedang tayang & berikutnya
+- Putar terakhir ditonton otomatis saat aplikasi dibuka
+- Jalankan aplikasi saat perangkat menyala (boot)
+- 🆕 **Bagikan channel** ke WhatsApp / Telegram / dll dari kartu info pemutar
 
-## Thanks to
-- [iptv.org](https://github.com/iptv-org/iptv)
-- [contributors](../../graphs/contributors)
-- [user grup](https://t.me/paijemdev)
-- dan lain-lain
+**Menemukan channel**
+- Pencarian cepat (teks maupun suara)
+- Kategori, favorit (tekan lama pada channel), dan riwayat terakhir
+- Logo channel dengan cache & monogram otomatis jika logo gagal dimuat
+- Pemindai kesehatan stream & deteksi format otomatis (mesin native C++ dengan cadangan Kotlin)
 
+## 🎛️ Navigasi pemutar
 
-## Build di GitHub Actions
+| Aksi | Sentuh | Remote / Keyboard |
+|---|---|---|
+| Putar / jeda | Tombol tengah | `PLAY-PAUSE` |
+| Channel berikutnya / sebelumnya | Geser kiri / kanan | `←` `→`, `MEDIA NEXT/PREVIOUS` |
+| Kategori sebelumnya / berikutnya | Geser bawah / atas | `↑` `↓`, `PAGE UP/DOWN` |
+| Maju / mundur (VOD) | Ketuk dua kali kiri / kanan | `REWIND` `FORWARD` |
+| Pindah ke nomor channel | – | Tombol angka |
+| Layar penuh | Ikon kotak kiri-atas / tombol *Tonton Layar Penuh* | `OK` pada tombol |
 
-Workflow ada di `.github/workflows/android-build.yml`. Push ke `main`/`master`, push tag `v*`, atau jalankan
-manual dari tab **Actions -> Build Android APK -> Run workflow**. Hasil APK ada di bagian *Artifacts*
-(dan di *Releases* jika memakai tag). Untuk tanda tangan sendiri, isi Secrets `KEYSTORE_BASE64`,
-`KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` (opsional; tanpa itu CI memakai keystore sementara).
+## 🛠️ Cara build
 
+Kebutuhan: **JDK 17**, **Android SDK 34**. (Opsional: NDK 28 + CMake untuk mesin native — jika tidak ada, aplikasi otomatis memakai fallback Kotlin.)
 
-## Mesin native C++ (NDK 28 + CMake)
+```bash
+git clone https://github.com/fadil111example-netizen/NontonTV.git
+cd NontonTV
 
-Kode ada di `app/src/main/cpp/` (`engine_core.h`, `epg_core.h`, `color_core.h`, `net_core.h`, `jni_bridge.cpp`).
-Fitur: pencarian fuzzy paralel (toleran salah ketik), pengurutan alami (CH 2 sebelum CH 10), parser XMLTV
-bertahap untuk panduan acara (EPG), warna dominan logo, dan cek keterjangkauan server. Jika NDK 28/CMake tidak
-terpasang, build tetap jalan dan semua fitur memakai fallback Kotlin. Matikan paksa: `disableNative=true` di `gradle.properties`.
+# APK debug
+./gradlew assembleDebug
 
-### Pemutar tangguh (Kotlin + C++)
+# APK rilis
+./gradlew assembleRelease
+```
 
-`stream_sniff.h` membaca byte awal stream dan mengenali HLS, DASH, Smooth, MPEG-TS, MP4, FLV, MKV/WebM, Ogg, MP3, AAC,
-WAV, ASF, MPEG-PS, playlist M3U, serta respons salah (HTML/JSON/XML/kosong), lengkap dengan deteksi DRM
-(Widevine, PlayReady, ClearKey, FairPlay, AES-128), live/VOD, resolusi dan bitrate maksimum. Dipakai pemutar untuk
-memperbaiki diri sendiri saat gagal (ganti parser, ambil stream dari playlist kecil, ganti User-Agent) dan memberi
-penjelasan yang jelas. Tersedia juga info stream langsung, batas kualitas, mode audio untuk radio, dan latar aurora animasi.
+Hasil: `app/build/outputs/apk/`. Workflow GitHub Actions di `.github/workflows/android-build.yml` juga membangun APK otomatis.
 
-### Mesin native 4.0
+Matikan mesin native bila perlu: tambahkan `disableNative=true` di `gradle.properties`.
 
-- `m3u_core.h` - parser playlist M3U berkecepatan tinggi (200 ribu channel / 26 MB sekitar 0,25 detik pada uji lokal).
-  Dipakai otomatis untuk playlist besar; validator URL-nya diuji identik dengan aturan Kotlin. Playlist kecil dan
-  semua kegagalan tetap memakai parser Kotlin.
-- `net_core.h` - `tcpProbeMany`: pemeriksaan banyak server sekaligus (multi-thread) untuk fitur "Periksa server channel"
-  (Pengaturan -> Alat). Kartu channel diberi titik hijau/kuning/merah.
-- `epg_core.h` - pencarian acara EPG ("Cari acara" di dialog pencarian, mode Acara).
+## 📁 Struktur proyek
 
-### Jika build di GitHub Actions gagal
+```
+app/src/main
+├── java/net/harimurti/tv
+│   ├── SplashActivity.kt      # splash animasi + muat playlist
+│   ├── MainActivity.kt        # beranda: kategori, channel, pencarian
+│   ├── PlayerActivity.kt      # pemutar Media3 (ExoPlayer)
+│   ├── adapter/ dialog/ epg/  # daftar, dialog pengaturan, panduan acara
+│   ├── extra/ extension/      # playlist, jaringan, header, utilitas
+│   └── nativelib/             # jembatan ke mesin C++ (+ fallback Kotlin)
+├── cpp/                       # mesin native: M3U, EPG, sniffer stream
+└── res/                       # layout, drawable, tema, ikon, string (ID/EN)
+```
 
-Buka run yang gagal -> **Summary**: ada bagian "Build gagal" berisi penyebab utama dan 60 baris terakhir log, plus anotasi merah
-untuk tiap error Kotlin/Java (nama file dan nomor baris). Log lengkap ada di artifact **build-logs** (sdk-setup.log, native-setup.log,
-environment.log, build.log). Jika toolchain native (NDK/CMake) yang gagal, workflow otomatis mengulang build tanpa native.
+## 🎨 Aset visual
 
-### Catatan build-tools
+- Ikon aplikasi (adaptive + legacy), banner Android TV, dan latar splash dibuat baru: `res/mipmap-*`, `res/drawable-nodpi/`.
+- Palet warna: `#7C6CF6` ungu · `#35D0E8` cyan · `#FF5470` merah muda · latar `#070A18`.
 
-`app/build.gradle` memilih build-tools yang ada di SDK: `34.0.4` (SDK buatan sendiri di Termux/Android IDE) atau `34.0.0`
-(SDK resmi Google, dipakai GitHub Actions dan Android Studio). Versi 34.0.4 tidak ada di repository resmi Google.
+## 🧩 Playlist kustom
 
-### Fitur terbaru
+Format JSON (lihat `json/sample.json`) atau M3U (`json/sample.m3u`). Tambahkan lewat **Pengaturan → Sumber** (tautan atau berkas).
 
-- Jadwal acara per channel di pemutar (tombol jam): acara yang sedang tayang dan berikutnya (mesin C++ 5.0).
-- Deretan "baru ditonton" di samping banner Lanjutkan, dan subjudul banner menampilkan acara yang sedang tayang.
-- Pencarian suara (ikon mikrofon) di dialog pencarian.
-- Pintasan ikon aplikasi (tekan lama): Lanjutkan menonton dan Cari channel.
+## ⚠️ Catatan
 
-### Channel ditolak server (HTTP 4xx/5xx)
+Aplikasi ini hanyalah pemutar. Seluruh konten berasal dari playlist pihak ketiga; pengguna bertanggung jawab atas sumber yang ditambahkan.
 
-Pemutar menyimpan cookie sesi (banyak CDN memakainya untuk token segmen) dan, jika server menolak, mencoba 7 pola header
-secara otomatis: Default, Browser, Chrome, Tanpa-Referer, Referer-Sendiri, VLC, Android. Pola yang berhasil diingat per server.
-Jika semua gagal, dialog error menampilkan pola yang sudah dicoba beserta kode HTTP-nya. Menu Info stream menampilkan pola aktif.
+## 🙏 Kredit
+
+Dikembangkan dari proyek sumber terbuka **NontonTV** oleh *hariimurti* dan kontributornya — terima kasih atas fondasi yang luar biasa. Pustaka: AndroidX Media3, OkHttp, Gson, dan iptv-org.

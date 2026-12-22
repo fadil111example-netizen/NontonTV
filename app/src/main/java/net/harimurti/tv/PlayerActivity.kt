@@ -162,6 +162,7 @@ class PlayerActivity : AppCompatActivity() {
     private lateinit var buttonLock: ImageButton
     private lateinit var buttonVolume: ImageButton
     private lateinit var layoutControl: View
+    private lateinit var layoutTools: View
     private lateinit var layoutSeekbar: View
     private lateinit var spacerControl: View
     private lateinit var volumeLayout: View
@@ -267,6 +268,7 @@ class PlayerActivity : AppCompatActivity() {
         buttonLock = findViewById(R.id.button_lock)
         buttonVolume = findViewById(R.id.button_volume)
         layoutControl = findViewById(R.id.layout_control)
+        layoutTools = findViewById(R.id.layout_tools)
         layoutSeekbar = findViewById(R.id.layout_seekbar)
         spacerControl = findViewById(R.id.spacer_control)
         volumeLayout = findViewById(R.id.volume_layout)
@@ -329,6 +331,7 @@ class PlayerActivity : AppCompatActivity() {
         buttonNext.setOnClickListener { switchChannel(CHANNEL_NEXT) }
         buttonChannels.setOnClickListener { showChannelList() }
         buttonSchedule.setOnClickListener { showSchedule() }
+        findViewById<View>(R.id.button_box_share)?.setOnClickListener { shareCurrentChannel() }
         buttonPlayPause.setOnClickListener { togglePlayPause() }
         screenMode.setOnClickListener { showMenu(it) }
         buttonFullscreen.setOnClickListener { toggleFullScreen() }
@@ -351,6 +354,18 @@ class PlayerActivity : AppCompatActivity() {
         }
         buttonVolume.setOnClickListener { showVolumeMenu() }
         isMute(buttonVolume)
+    }
+
+    /** Bagikan nama channel yang sedang ditonton ke aplikasi lain (WhatsApp, Telegram, dll). */
+    private fun shareCurrentChannel() {
+        val name = current?.name?.trim().orEmpty()
+        if (name.isEmpty()) return
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, name)
+            putExtra(Intent.EXTRA_TEXT, getString(R.string.share_text, name))
+        }
+        startActivity(Intent.createChooser(send, getString(R.string.share_channel)))
     }
 
     private fun togglePlayPause() {
@@ -428,7 +443,9 @@ class PlayerActivity : AppCompatActivity() {
 
     private fun setChannelInformation(visible: Boolean) {
         if (isLocked) return
-        fadeView(layoutInfo, visible && !isPipMode, View.INVISIBLE)
+        // OSD teks (kategori / nama channel / CH • DASH • kualitas) sengaja TIDAK ditampilkan di atas video.
+        // Info channel tersedia di kartu bawah video, sehingga layar pemutar bersih.
+        layoutInfo.visibility = View.GONE
         volumeLayout.visibility =
             if (visible || isPipMode) View.INVISIBLE else View.VISIBLE
 
@@ -452,9 +469,11 @@ class PlayerActivity : AppCompatActivity() {
     private fun lockControl(setLocked: Boolean) {
         isLocked = setLocked
         val visibility = if (setLocked) View.INVISIBLE else View.VISIBLE
-        layoutInfo.visibility = visibility
+        layoutInfo.visibility = View.GONE
         buttonExit.visibility = visibility
+        buttonFullscreen.visibility = visibility
         layoutControl.visibility = visibility
+        layoutTools.visibility = visibility
         screenMode.visibility = visibility
         trackSelection.visibility = visibility
         switchLiveOrVideo()
@@ -487,7 +506,7 @@ class PlayerActivity : AppCompatActivity() {
         playerContainer.background = getDrawable(R.drawable.bg_player_card)
         (playerContainer as? ViewGroup)?.clipToOutline = false
         val boxParams = playerContainer.layoutParams as ConstraintLayout.LayoutParams
-        boxParams.dimensionRatio = "16:11"
+        boxParams.dimensionRatio = "16:9"
         boxParams.width = ConstraintLayout.LayoutParams.MATCH_PARENT
         boxParams.height = 0
         boxParams.setMargins(0, 0, 0, 0)

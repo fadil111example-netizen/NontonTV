@@ -2,18 +2,18 @@
     <string name="app_name" translatable="false">Nonton TV</string>
 
     <!-- json link -->
-    <string name="website" translatable="false">https://github.com/hariimurti/NontonTV</string>
-    <string name="telegram_group" translatable="false">https://t.me/paijemdev</string>
+    <string name="website" translatable="false">https://github.com/fadil111example-netizen/NontonTV</string>
+    <string name="telegram_group" translatable="false">https://github.com/fadil111example-netizen/NontonTV/discussions</string>
     <string name="iptv_playlist" translatable="false">https://iptv-org.github.io/iptv/countries/%s.m3u</string>
-    <string name="json_release" translatable="false">https://github.com/hariimurti/NontonTV/raw/master/json/release.json</string>
-    <string name="apk_release" translatable="false">https://github.com/hariimurti/NontonTV/releases/download/%s/net.harimurti.tv_%s_b%d.apk</string>
-    <string name="gh_contributors" translatable="false">https://api.github.com/repos/hariimurti/NontonTV/contributors</string>
-    <string name="main_contributors" translatable="false">harimurti, madbulls</string>
+    <string name="json_release" translatable="false">https://github.com/fadil111example-netizen/NontonTV/raw/master/json/release.json</string>
+    <string name="apk_release" translatable="false">https://github.com/fadil111example-netizen/NontonTV/releases/download/%s/net.harimurti.tv_%s_b%d.apk</string>
+    <string name="gh_contributors" translatable="false">https://api.github.com/repos/fadil111example-netizen/NontonTV/contributors</string>
+    <string name="main_contributors" translatable="false">fadil111example-netizen</string>
 
     <!-- some text -->
-    <string name="text_presents">.: PaijemDev Presents :.</string>
-    <string name="app_tagline_one">Free - OpenSource - No Ads,</string>
-    <string name="app_tagline_two">Light - Simple - Minimalist</string>
+    <string name="text_presents">.: NONTON TV · LIVE STREAMING :.</string>
+    <string name="app_tagline_one">Gratis · Tanpa Iklan · Tanpa Tracking</string>
+    <string name="app_tagline_two">Cepat · Halus · Indah di Semua Layar</string>
     <string name="thanks_to">Thanks To :</string>
     <string name="thanks_for_support">iptv-org for playlist and people who support this project 😘</string>
     <string name="btn_retry">Retry</string>
@@ -188,4 +188,6 @@
     <string name="player_box_hint">Tap the box icon at the top-left of the video to enlarge it</string>
     <string name="channel_list">Channel list</string>
     <string name="now_playing">NOW PLAYING</string>
+    <string name="share_channel">Share channel</string>
+    <string name="share_text">Nonton %1$s live di Nonton TV 📺</string>
 </resources>

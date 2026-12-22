@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Kontrol pemutar versi baru (anti-tumpang-tindih).
+      * Atas   : [Perbesar]                         [Tutup]
+      * Tengah : Sebelumnya · Mundur · Putar/Jeda · Maju · Berikutnya
+      * Bawah  : bilah waktu (VOD) lalu baris alat:
+                 Volume · Daftar · Jadwal · Audio/Video · Pengaturan ...... Kunci
+    Semua ID lama dipertahankan agar PlayerActivity tetap kompatibel.
+-->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -12,8 +20,8 @@
     <ImageButton
         android:id="@+id/button_fullscreen"
         style="@style/ImageButtonClose"
-        android:layout_marginStart="12dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
         android:contentDescription="@string/watch_fullscreen"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -23,16 +31,65 @@
     <ImageButton
         android:id="@+id/button_exit"
         style="@style/ImageButtonClose"
-        android:layout_marginTop="12dp"
-        android:layout_marginEnd="12dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
         android:contentDescription="@string/btn_close"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/ic_player_close" />
 
-    <!-- Baris tombol utama (kiri bawah) -->
+    <!-- Baris media utama (tengah video) -->
     <LinearLayout
         android:id="@+id/layout_control"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/button_previous"
+            style="@style/ImageButtonControl"
+            android:layout_marginEnd="6dp"
+            app:srcCompat="@drawable/ic_player_previous" />
+
+        <ImageButton
+            android:id="@+id/button_rewind"
+            style="@style/ImageButtonControl"
+            android:layout_marginEnd="6dp"
+            android:visibility="gone"
+            app:srcCompat="@drawable/ic_player_rewind"
+            tools:visibility="visible" />
+
+        <ImageButton
+            android:id="@+id/button_play_pause"
+            style="@style/ImageButtonControl"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            app:srcCompat="@drawable/ic_player_pause" />
+
+        <ImageButton
+            android:id="@+id/button_forward"
+            style="@style/ImageButtonControl"
+            android:layout_marginStart="6dp"
+            android:visibility="gone"
+            app:srcCompat="@drawable/ic_player_forward"
+            tools:visibility="visible" />
+
+        <ImageButton
+            android:id="@+id/button_next"
+            style="@style/ImageButtonControl"
+            android:layout_marginStart="6dp"
+            app:srcCompat="@drawable/ic_player_next" />
+
+    </LinearLayout>
+
+    <!-- Baris alat (kiri bawah): volume, daftar, jadwal, trek, pengaturan -->
+    <LinearLayout
+        android:id="@+id/layout_tools"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
@@ -44,84 +101,55 @@
         <ImageButton
             android:id="@+id/button_volume"
             style="@style/ImageButtonControl"
+            android:layout_marginEnd="4dp"
             app:srcCompat="@drawable/ic_volume_on" />
-
-        <ImageButton
-            android:id="@+id/button_previous"
-            style="@style/ImageButtonControl"
-            app:srcCompat="@drawable/ic_player_previous" />
-
-        <ImageButton
-            android:id="@+id/button_rewind"
-            style="@style/ImageButtonControl"
-            android:visibility="gone"
-            app:srcCompat="@drawable/ic_player_rewind"
-            tools:visibility="visible" />
-
-        <ImageButton
-            android:id="@+id/button_play_pause"
-            style="@style/ImageButtonControl"
-            app:srcCompat="@drawable/ic_player_pause" />
-
-        <ImageButton
-            android:id="@+id/button_forward"
-            style="@style/ImageButtonControl"
-            android:visibility="gone"
-            app:srcCompat="@drawable/ic_player_forward"
-            tools:visibility="visible" />
-
-        <ImageButton
-            android:id="@+id/button_next"
-            style="@style/ImageButtonControl"
-            app:srcCompat="@drawable/ic_player_next" />
 
         <ImageButton
             android:id="@+id/button_channels"
             style="@style/ImageButtonControl"
+            android:layout_marginEnd="4dp"
             app:srcCompat="@drawable/ic_channel_list" />
 
         <ImageButton
             android:id="@+id/button_schedule"
             style="@style/ImageButtonControl"
+            android:layout_marginEnd="4dp"
             android:visibility="gone"
             app:srcCompat="@drawable/ic_schedule" />
 
+        <ImageButton
+            android:id="@+id/track_selection"
+            style="@style/ImageButtonControl"
+            android:layout_marginEnd="4dp"
+            app:srcCompat="@drawable/ic_track_selector" />
+
+        <ImageButton
+            android:id="@+id/screen_mode"
+            style="@style/ImageButtonControl"
+            app:srcCompat="@drawable/ic_settings" />
+
     </LinearLayout>
 
-    <View
-        android:id="@+id/spacer_control"
-        style="@style/ImageButtonControl"
-        android:layout_width="0dp"
-        android:clickable="false"
-        android:focusable="false"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/track_selection"
-        app:layout_constraintStart_toEndOf="@id/layout_control"
-        tools:visibility="visible" />
-
-    <ImageButton
-        android:id="@+id/track_selection"
-        style="@style/ImageButtonControl"
-        android:layout_marginEnd="8dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/screen_mode"
-        app:srcCompat="@drawable/ic_track_selector" />
-
-    <ImageButton
-        android:id="@+id/screen_mode"
-        style="@style/ImageButtonControl"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/button_lock"
-        app:srcCompat="@drawable/ic_settings" />
-
+    <!-- Pengunci layar (kanan bawah) -->
     <ImageButton
         android:id="@+id/button_lock"
         style="@style/ImageButtonControl"
         android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:srcCompat="@drawable/ic_lock_open" />
+
+    <!-- Penjaga ruang (tidak terlihat), dipakai PlayerActivity saat VOD -->
+    <View
+        android:id="@+id/spacer_control"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <!-- Bilah waktu (VOD) -->
     <LinearLayout
@@ -135,7 +163,7 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@id/layout_control"
+        app:layout_constraintBottom_toTopOf="@id/layout_tools"
         tools:visibility="visible">
 
         <TextView
@@ -146,7 +174,7 @@
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
             android:textColor="#FFD5DAE8"
-            android:textSize="13sp"
+            android:textSize="12sp"
             tools:text="12:34" />
 
         <View
@@ -163,7 +191,7 @@
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
             android:textColor="#FFD5DAE8"
-            android:textSize="13sp"
+            android:textSize="12sp"
             tools:text="56:78" />
 
     </LinearLayout>
@@ -172,13 +200,13 @@
     <com.h6ah4i.android.widget.verticalseekbar.VerticalSeekBarWrapper
         android:id="@+id/volume_layout"
         android:layout_width="@dimen/btn_control_size"
-        android:layout_height="150dp"
-        android:layout_marginStart="10dp"
-        android:layout_marginBottom="10dp"
+        android:layout_height="110dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginBottom="6dp"
         android:background="@drawable/button_control_background"
         android:nextFocusRight="@id/button_volume"
         android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@id/layout_seekbar"
+        app:layout_constraintBottom_toTopOf="@id/layout_tools"
         app:layout_constraintStart_toStartOf="parent"
         tools:visibility="visible">
 

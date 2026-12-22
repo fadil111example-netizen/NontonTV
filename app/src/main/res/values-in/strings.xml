@@ -1,8 +1,8 @@
 <resources>
     <!-- some text -->
-    <string name="text_presents">.: PaijemDev Mempersembahkan :.</string>
-    <string name="app_tagline_one">Gratis - OpenSource - Tanpa Iklan</string>
-    <string name="app_tagline_two">Ringan - Simpel - Minimalis</string>
+    <string name="text_presents">.: NONTON TV · SIARAN LANGSUNG :.</string>
+    <string name="app_tagline_one">Gratis · Tanpa Iklan · Tanpa Tracking</string>
+    <string name="app_tagline_two">Cepat · Halus · Indah di Semua Layar</string>
     <string name="thanks_to">Terimakasih Kepada :</string>
     <string name="thanks_for_support">iptv-org utk playlist dan orang² yg mendukung proyek ini 😘</string>
     <string name="btn_retry">Coba Ulang</string>
@@ -164,4 +164,6 @@
     <string name="player_box_hint">Ketuk ikon kotak di kiri atas video untuk memperbesar</string>
     <string name="channel_list">Daftar channel</string>
     <string name="now_playing">SEDANG DIPUTAR</string>
+    <string name="share_channel">Bagikan channel</string>
+    <string name="share_text">Nonton %1$s siaran langsung di Nonton TV 📺</string>
 </resources>
